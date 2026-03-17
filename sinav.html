@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6. Sınıf Din Kültürü Sınavı</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #f5f0e8;
+    --card: #fff9f0;
+    --teal: #1a6b6b;
+    --teal-light: #2a8a8a;
+    --gold: #c8a84b;
+    --gold-light: #e8c86b;
+    --red: #c0392b;
+    --green: #1e8449;
+    --text: #2c2c2c;
+    --muted: #7a7a7a;
+    --border: #ddd5c0;
+    --shadow: 0 4px 20px rgba(0,0,0,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* HEADER */
+  .header {
+    width: 100%;
+    background: var(--teal);
+    color: #fff;
+    text-align: center;
+    padding: 18px 20px 14px;
+    position: relative;
+  }
+  .header h1 {
+    font-family: 'Amiri', serif;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+  }
+  .header p { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    width: 100%;
+    max-width: 700px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* QUESTION CARD */
+  .card-container {
+    width: 100%;
+    max-width: 700px;
+    padding: 16px;
+    flex: 1;
+  }
+
+  .q-card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    padding: 28px 28px 22px;
+    animation: fadeIn 0.35s ease;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+  .badge-mc  { background: #e8f4f4; color: var(--teal); }
+  .badge-bf  { background: #fef9e7; color: #a07a10; }
+  .badge-tf  { background: #fef0f0; color: var(--red); }
+
+  .q-number {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  /* BLANK placeholder */
+  .blank { 
+    display: inline-block;
+    min-width: 80px;
+    border-bottom: 2.5px solid var(--gold);
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.18s;
+    text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--teal-light);
+    background: #e8f4f4;
+    transform: translateX(4px);
+  }
+  .opt-btn.selected {
+    border-color: var(--teal);
+    background: #e8f4f4;
+    color: var(--teal);
+  }
+  .opt-btn.correct {
+    border-color: var(--green);
+    background: #eafaf1;
+    color: var(--green);
+  }
+  .opt-btn.wrong {
+    border-color: var(--red);
+    background: #fdf0ee;
+    color: var(--red);
+  }
+
+  .opt-letter {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--border);
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .opt-btn.selected .opt-letter { background: var(--teal); color: #fff; }
+  .opt-btn.correct .opt-letter  { background: var(--green); color: #fff; }
+  .opt-btn.wrong .opt-letter    { background: var(--red); color: #fff; }
+
+  /* TF BUTTONS */
+  .tf-group { display: flex; gap: 12px; }
+  .tf-btn {
+    flex: 1;
+    padding: 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    transition: all 0.18s;
+  }
+  .tf-btn:hover:not(:disabled) { transform: scale(1.04); }
+  .tf-btn.d-btn { color: var(--green); }
+  .tf-btn.y-btn { color: var(--red); }
+  .tf-btn.d-btn.selected, .tf-btn.d-btn.correct { background: #eafaf1; border-color: var(--green); }
+  .tf-btn.y-btn.selected, .tf-btn.y-btn.correct { background: #fdf0ee; border-color: var(--red); }
+  .tf-btn.wrong { background: #fdf0ee; border-color: var(--red); opacity: 0.7; }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: none;
+  }
+  .feedback.correct { background: #eafaf1; color: var(--green); display: block; }
+  .feedback.wrong   { background: #fdf0ee; color: var(--red);   display: block; }
+
+  /* NAVIGATION */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .nav-btn {
+    padding: 11px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    transition: all 0.18s;
+  }
+  .btn-next {
+    background: var(--teal);
+    color: #fff;
+    flex: 1;
+  }
+  .btn-next:hover { background: var(--teal-light); }
+  .btn-skip {
+    background: #fff;
+    color: var(--muted);
+    border: 2px solid var(--border);
+  }
+  .btn-skip:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-prev {
+    background: #fff;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+  }
+  .btn-prev:hover { background: #e8f4f4; }
+  .btn-finish {
+    background: var(--gold);
+    color: #fff;
+    flex: 1;
+  }
+  .btn-finish:hover { background: #b8941f; }
+
+  /* SKIPPED PANEL */
+  .skipped-panel {
+    background: #fff9f0;
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .skipped-panel b { color: var(--gold); }
+  .skip-nums { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .skip-num-btn {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--gold-light);
+    color: #7a5a00;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s;
+  }
+  .skip-num-btn:hover { background: var(--gold); color: #fff; }
+
+  /* RESULT SCREEN */
+  .result-screen {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    padding: 16px;
+    animation: fadeIn 0.5s ease;
+  }
+  .result-card {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    padding: 36px 28px 28px;
+    text-align: center;
+  }
+  .result-emoji { font-size: 3.5rem; margin-bottom: 8px; }
+  .result-title { font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--teal); margin-bottom: 6px; }
+  .result-score {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 10px 0 4px;
+  }
+  .result-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+  .result-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .breakdown-box {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    padding: 14px 8px;
+  }
+  .breakdown-box .bb-num { font-size: 1.5rem; font-weight: 800; }
+  .breakdown-box .bb-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .correct-color { color: var(--green); }
+  .wrong-color { color: var(--red); }
+  .skip-color { color: var(--gold); }
+
+  .section-scores { margin-bottom: 22px; }
+  .section-scores h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+  .sec-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; }
+  .sec-label { flex: 1; text-align: left; }
+  .sec-bar-bg { flex: 2; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .sec-bar-fill { height: 100%; border-radius: 99px; }
+  .sec-pts { width: 40px; text-align: right; font-weight: 800; }
+
+  .btn-restart {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .btn-restart:hover { background: var(--teal-light); }
+
+  /* ANSWER KEY */
+  .answer-key {
+    margin-top: 24px;
+    text-align: left;
+  }
+  .answer-key h3 { font-size: 0.9rem; font-weight: 800; color: var(--teal); margin-bottom: 10px; text-align: center; }
+  .ak-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .ak-item {
+    font-size: 0.78rem;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    font-weight: 700;
+  }
+  .ak-item.ak-correct { border-color: var(--green); color: var(--green); background: #eafaf1; }
+  .ak-item.ak-wrong { border-color: var(--red); color: var(--red); background: #fdf0ee; }
+  .ak-item.ak-skip { border-color: var(--gold); color: var(--gold); background: #fef9e7; }
+
+  /* TIMER */
+  .timer-row { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 0.85rem; font-weight: 700; margin-top: 6px; }
+  .timer-clock { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 520px) {
+    .q-card { padding: 18px 14px 16px; }
+    .result-breakdown { grid-template-columns: repeat(3, 1fr); }
+    .ak-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>6. Sınıf Din Kültürü Sınavı</h1>
+  <p>Ramazan ve Oruç · Ahlaki Davranışlar · 100 Soru</p>
+  <div class="timer-row" style="justify-content:center">
+    <span>⏱</span><span class="timer-clock" id="timerDisplay">00:00</span>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-info">
+    <span id="progressText">Soru 1 / 100</span>
+    <span id="scoreText">Puan: 0</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill" style="width:1%"></div>
+  </div>
+</div>
+
+<!-- QUESTION AREA -->
+<div class="card-container" id="quizArea">
+  <div class="q-card" id="qCard">
+    <!-- dynamic -->
+  </div>
+  <div id="skippedPanel" class="skipped-panel" style="display:none">
+    <b>⚡ Atlanan Sorular:</b>
+    <div class="skip-nums" id="skipNums"></div>
+  </div>
+  <div class="nav-row" id="navRow">
+    <button class="nav-btn btn-prev" id="btnPrev" onclick="goQuestion(-1)" style="display:none">◀ Geri</button>
+    <button class="nav-btn btn-skip" id="btnSkip" onclick="skipQuestion()">Atla →</button>
+    <button class="nav-btn btn-next" id="btnNext" onclick="goNext()">Sonraki ▶</button>
+    <button class="nav-btn btn-finish" id="btnFinish" onclick="finishExam()" style="display:none">Sınavı Bitir ✓</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="result-screen" id="resultScreen">
+  <div class="result-card">
+    <div class="result-emoji" id="resultEmoji">🌙</div>
+    <div class="result-title">Sınav Tamamlandı!</div>
+    <div class="result-score" id="resultScore">0 / 100</div>
+    <div class="result-sub" id="resultSub">Tebrikler!</div>
+    <div class="result-breakdown">
+      <div class="breakdown-box"><div class="bb-num correct-color" id="rbCorrect">0</div><div class="bb-label">Doğru</div></div>
+      <div class="breakdown-box"><div class="bb-num wrong-color"   id="rbWrong">0</div><div class="bb-label">Yanlış</div></div>
+      <div class="breakdown-box"><div class="bb-num skip-color"    id="rbSkip">0</div><div class="bb-label">Boş</div></div>
+    </div>
+    <div class="section-scores">
+      <h3>Bölüm Bazında Sonuçlar</h3>
+      <div class="sec-row">
+        <span class="sec-label">Çoktan Seçmeli (1-50)</span>
+        <div class="sec-bar-bg"><div class="sec-bar-fill" id="sb1" style="background:var(--teal)"></div></div>
+        <span class="sec-pts" id="sp1">0/50</span>
+      </div>
+      <div class="sec-row">
+        <span class="sec-label">Boşluk Doldurma (51-85)</span>
+        <div class="sec-bar-bg"><div class="sec-bar-fill" id="sb2" style="background:var(--gold)"></div></div>
+        <span class="sec-pts" id="sp2">0/35</span>
+      </div>
+      <div class="sec-row">
+        <span class="sec-label">Doğru/Yanlış (86-100)</span>
+        <div class="sec-bar-bg"><div class="sec-bar-fill" id="sb3" style="background:var(--red)"></div></div>
+        <span class="sec-pts" id="sp3">0/15</span>
+      </div>
+    </div>
+    <button class="btn-restart" onclick="restartExam()">🔄 Tekrar Başla</button>
+    <div class="answer-key" id="answerKeySection">
+      <h3>📋 Cevap Anahtarı (Çoktan Seçmeli 1-50)</h3>
+      <div class="ak-grid" id="answerKeyGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== QUESTION DATA =====================
+const questions = [
+  // ===== SECTION 1: ÇOKTAN SEÇMELİ (1-50) =====
+  // Ramazan & Oruç (1-30)
+  {s:'mc', q:"Oruç kelimesinin sözlük anlamı aşağıdakilerden hangisidir?", opts:["Yemek pişirmek","Bir şeyden uzak durmak","Namaz kılmak","Dua etmek"], ans:1},
+  {s:'mc', q:"Oruç ibadeti hangi ayet ile farz kılınmıştır?", opts:["Kadir suresi, 1. ayet","Bakara suresi, 183. ayet","Nahl suresi, 114. ayet","Nisâ suresi, 86. ayet"], ans:1},
+  {s:'mc', q:"Ramazan kelimesi sözlükte ne anlama gelmektedir?", opts:["Yıldızlı gece","Yaz sonunda yağıp yeryüzünü tozdan temizleyen yağmur","Güneş batışı","Hicri takvimin ilk ayı"], ans:1},
+  {s:'mc', q:"Hicri takvim kaç günlüktür?", opts:["365","366","354","360"], ans:2},
+  {s:'mc', q:"Ramazan, hicri takvimin kaçıncı ayıdır?", opts:["Yedinci","Sekizinci","Dokuzuncu","Onuncu"], ans:2},
+  {s:'mc', q:"Kadir gecesi Kur'an-ı Kerim'de kaç aydan daha hayırlı olduğu belirtilmektedir?", opts:["Yüz ay","Bin ay","İki yüz ay","Elli ay"], ans:1},
+  {s:'mc', q:"Kadir gecesinde inen ilk sureler hangileridir?", opts:["Bakara suresinin ilk ayetleri","Alak suresinin ilk beş ayeti","Fatiha suresi","Kadir suresi"], ans:1},
+  {s:'mc', q:"Müslümanların oruç tutmak için gece sahurda yemek yedikleri zaman dilimine ne denir?", opts:["İftar","İmsak","Teravih","Sahur"], ans:3},
+  {s:'mc', q:"Tan yerinin ağarmaya başladığı, orucun ve sabah namazının başladığı vakit hangisidir?", opts:["Sahur","İmsak","İftar","Teravih"], ans:1},
+  {s:'mc', q:"Güneşin battığı ve oruç açma zamanının girdiği vaktin adı nedir?", opts:["Sahur","İmsak","İftar","Kadir"], ans:2},
+  {s:'mc', q:"Ramazan ayında yatsı namazından sonra kılınan sünnet namaz hangisidir?", opts:["Kuşluk namazı","Teheccüd namazı","Teravih namazı","Vitir namazı"], ans:2},
+  {s:'mc', q:"Teravih namazı kaç rekât olarak kılınır?", opts:["Dört","On iki","Yirmi","Kırk"], ans:2},
+  {s:'mc', q:"Kur'an-ı Kerim'in bir kişi tarafından okunup diğerleri tarafından takip edilerek hatmedilmesine ne denir?", opts:["Teravih","Mukabele","Fitre","İftar"], ans:1},
+  {s:'mc', q:"Fıtır sadakası (Fitre) ile ilgili aşağıdakilerden hangisi doğrudur?", opts:["Oruç başladığında verilir","Bayram namazına kadar verilmesi gerekir","İsteğe bağlıdır","Sadece zenginler verir"], ans:1},
+  {s:'mc', q:"Aşağıdakilerden hangisi orucu BOZAN durumlar arasında yer alır?", opts:["Koku sürünmek","Banyo yapmak","Bilerek bir şeyler yiyip içmek","Oruçlu olduğunu unutarak yemek"], ans:2},
+  {s:'mc', q:"Aşağıdakilerden hangisi orucu BOZMAYAN durumlar arasındadır?", opts:["Bilerek ağız dolusu kusmak","Güneşin battığını zannederek oruç açmak","Banyo yapmak","Yağmur damlasını bilerek yutmak"], ans:2},
+  {s:'mc', q:"Hastalık veya yolculuk nedeniyle tutulamamış oruçların sonradan tutulmasına ne denir?", opts:["Fidye","Kefaret","Kaza orucu","Adak orucu"], ans:2},
+  {s:'mc', q:"İyileşme ihtimali olmayan hasta, tutamadığı her gün için ne öder?", opts:["Zekat","Fitre","Fidye","Kefaret"], ans:2},
+  {s:'mc', q:"Allah'ın kesin olarak tutulmasını emrettiği oruç türü hangisidir?", opts:["Sünnet oruç","Vacip oruç","Farz oruç","Adak orucu"], ans:2},
+  {s:'mc', q:"Bir kimsenin dileğinin gerçekleşmesi halinde tutacağına dair söz verdiği oruç türü hangisidir?", opts:["Farz oruç","Adak (Nezir) orucu","Kaza orucu","Kefaret orucu"], ans:1},
+  {s:'mc', q:"Hz. Muhammed'in (sav) farz ve vacip oruçlar dışında tavsiye ettiği oruçlar hangi sınıfa girer?", opts:["Farz","Vacip","Sünnet","Mekruh"], ans:2},
+  {s:'mc', q:"Muharrem ayının 9, 10 ve 11. günlerinde tutulan oruç hangi türdendir?", opts:["Farz","Vacip","Sünnet","Kaza"], ans:2},
+  {s:'mc', q:"İmsakiye neyi gösterir?", opts:["Sadece namaz vakitlerini","İmsak, iftar ve namaz vakitlerini","Sadece sahur vakitlerini","Yalnızca ramazan takvimini"], ans:1},
+  {s:'mc', q:"İftar duasındaki 'Allahümme leke sumtü' ifadesinin Türkçe anlamı nedir?", opts:["Allah'ım sana şükrettim","Allah'ım senin rızan için oruç tuttum","Allah'ım senden yardım istedim","Allah'ım sana güvendim"], ans:1},
+  {s:'mc', q:"Oruç ibadetinin bireye kazandırdıkları arasında hangisi yer alır?", opts:["Yalnızca fiziksel güç","Empati yeteneğinin gelişmesi","Para kazanma becerisi","Okuma hızının artması"], ans:1},
+  {s:'mc', q:"Kur'an'a göre Kadir gecesiyle ilgili hangi sure ayetler içerir?", opts:["Bakara suresi","Fatiha suresi","Kadir suresi","Nas suresi"], ans:2},
+  {s:'mc', q:"Teravih namazı hangi namaza ek olarak kılınır?", opts:["Sabah namazı","Öğle namazı","İkindi namazı","Yatsı namazı"], ans:3},
+  {s:'mc', q:"Oruç için niyet ile ilgili doğru olan ifade hangisidir?", opts:["Niyet yüksek sesle söylenmek zorundadır","Niyetin kalbden geçirilmesi yeterlidir","Niyet sabah namazında yapılır","Niyet ancak imsaktan sonra yapılabilir"], ans:1},
+  {s:'mc', q:"Ramazan ayına ait aşağıdaki bilgilerden hangisi yanlıştır?", opts:["Hicri takvimin 9. ayıdır","Kadir gecesini barındırır","Kur'an bu ayda indirilmeye başlanmıştır","Hicri takvimin 12. ayıdır"], ans:3},
+  {s:'mc', q:"'Oruç (sahibini koruyan) bir kalkandır' sözü kime aittir?", opts:["Hz. Ebubekir","Hz. Ömer","Hz. Muhammed (sav)","Hz. Ali"], ans:2},
+
+  // Ahlaki Davranışlar (31-50)
+  {s:'mc', q:"Ahlak kavramının tanımı aşağıdakilerden hangisidir?", opts:["İnsanın bedensel özellikleri","İnsanın kişiliğini iyi ya da kötü olarak nitelendiren manevi özellikler ve bilinçli davranışların toplamı","Yalnızca iyi davranışların bütünü","Toplumsal kuralların yazılı hali"], ans:1},
+  {s:'mc', q:"Dinin en önemli ahlaki değerlerinden biri olan doğruluk nasıl tanımlanır?", opts:["Yalnızca sözlerde dürüstlük","Sözlerde, davranışlarda ve niyetlerde dürüstlüğü gözetmek","Sadece niyetlerde dürüstlük","Başkalarının davranışlarını taklit etmek"], ans:1},
+  {s:'mc', q:"Hz. Muhammed'in (sav) peygamberlikten önce kazandığı ünvan hangisidir?", opts:["el-Kerim","el-Emin","el-Hakim","el-Adil"], ans:1},
+  {s:'mc', q:"Hz. Muhammed (sav) insanları dürüst olmaya teşvik etmiş ve dürüst olan insanları neyle müjdelemiştir?", opts:["Uzun ömür","Zenginlik","Cennet","Makam ve şöhret"], ans:2},
+  {s:'mc', q:"Merhamet kavramı hangi temel duyguyu barındırır?", opts:["Korku ve nefret","Sevgi ve vicdan","Güç ve otorite","Rekabet ve çekişme"], ans:1},
+  {s:'mc', q:"Kur'an-ı Kerim'de merhameti ifade etmek için hangi kavram kullanılmıştır?", opts:["Adalet","Rahmet","Sabır","Şükür"], ans:1},
+  {s:'mc', q:"Allah'ın Rahman ismi ne anlama gelir?", opts:["Ahirette yalnızca inanlara merhamet etmesi","Dünyadaki bütün varlıklara merhamet etmesi","Yalnızca Müslümanlara rızık vermesi","Günahkârları cezalandırması"], ans:1},
+  {s:'mc', q:"Allah'ın Rahim ismi ne anlama gelir?", opts:["Dünyadaki tüm varlıklara merhamet","Ahirette sadece inanlara merhamet ve bağışlama","Tüm kâinata hükmetme","İnsanları sınaması"], ans:1},
+  {s:'mc', q:"Adap sözcüğünün kökeni nedir?", opts:["Nezaket","Edep kelimesinin çoğulu","Saygı","Kibarlık"], ans:1},
+  {s:'mc', q:"Nezaket sözcüğü hangi kelimeden türemiştir?", opts:["Adap","Edep","Nazik","Şefkat"], ans:2},
+  {s:'mc', q:"'Selamünaleyküm' sözü ne anlama gelir?", opts:["Günaydın","Huzur, güven ve esenlik seninle olsun","İyi akşamlar","Sağlıkla kal"], ans:1},
+  {s:'mc', q:"Nisâ suresi 86. ayet neyi emreder?", opts:["Oruç tutmayı","Verilen selamı en güzeliyle veya aynısıyla karşılamayı","Namaz kılmayı","Zekat vermeyi"], ans:1},
+  {s:'mc', q:"Selamlaşma önceliklerine göre aşağıdakilerden hangisi doğrudur?", opts:["Oturanlar yürüyenlere selam verir","Yaya olanlar araçta olanlara selam verir","Yaşça küçük olan büyüğe önce selam verir","Kalabalık olan az olanı selamlar"], ans:2},
+  {s:'mc', q:"Sağlıklı iletişim için aşağıdakilerden hangisi yapılmamalıdır?", opts:["Net ifadelerle konuşmak","Ses tonunu yükseltmek","Saygılı dinlemek","Doğruyu söylemek"], ans:1},
+  {s:'mc', q:"Sosyal medyada dikkat edilmesi gerekenler arasında hangisi yer alır?", opts:["Türkçeyi doğru kullanmak","Kimlik bilgilerini paylaşmak","Her haberi paylaşmak","Kaba dil kullanmak"], ans:0},
+  {s:'mc', q:"Sofra adabında ilk akla gelen konu nedir?", opts:["Elleri yıkamak","Besmele ile başlamak","Oturarak yemek","Teşekkür etmek"], ans:1},
+  {s:'mc', q:"Nahl suresi 114. ayet neden bahseder?", opts:["Oruç tutmaktan","Helal ve temiz rızıklardan yiyip Allah'a şükretmekten","Selamlaşmadan","Zekat vermekten"], ans:1},
+  {s:'mc', q:"'Vatan' kavramının tanımı aşağıdakilerden hangisidir?", opts:["Bir topluluğun üzerinde özgürce yaşadığı toprak parçası","Sadece şehir merkezi","Yalnızca doğum yeri","Bir ülkenin başkenti"], ans:0},
+  {s:'mc', q:"Allah yolunda savaşa katılıp sağ dönen kişiye ne unvanı verilmiştir?", opts:["Şehit","Gazi","Kahraman","Velî"], ans:1},
+  {s:'mc', q:"Kunut duaları hangi namazda okunur?", opts:["Sabah namazında","Öğle namazında","Vitir namazının son rekatında","Teravih namazında"], ans:2},
+
+  // ===== SECTION 2: BOŞLUK DOLDURMA (51-85) =====
+  {s:'bf', q:"Oruç, Allah'ın rızasını kazanmak amacıyla tan yerinin ağarmaya başlamasından güneş batıncaya kadar yeme içmeden ve bazı ________ uzak durmaktır.", opts:["bedensel isteklerden","sözlü ifadelerden","dini vecibelerden"], ans:0},
+  {s:'bf', q:"Hicrî takvim, Hz. Muhammed'in Medine'ye ________ başlangıç kabul eden ve ayın hareketlerine dayalı 354 günlük İslami takvimdir.", opts:["hicretini","doğumunu","vefatını"], ans:0},
+  {s:'bf', q:"Ramazan ayı, Kur'an-ı Kerim'in indirildiği gece olan ________ içerisinde barındırır.", opts:["Kadir gecesini","Berat gecesini","Miraç gecesini"], ans:0},
+  {s:'bf', q:"Kadir gecesinde, Kur'an-ı Kerim'in ilk ayetleri olan ________ indirilmiştir.", opts:["Alak suresinin ilk beş ayeti","Bakara suresinin ilk ayetleri","Fatiha suresi"], ans:0},
+  {s:'bf', q:"İmsak, iftar ve namaz vakitlerini gösteren çizelgeye ________ denir.", opts:["imsakiye","ramazan takvimi","hicri takvim"], ans:0},
+  {s:'bf', q:"Maddi durumu iyi olan Müslümanların ________ olarak ihtiyaç sahiplerine verdikleri sadakaya fitre (fıtır sadakası) denir.", opts:["vacip","farz","sünnet"], ans:0},
+  {s:'bf', q:"Oruçlu kimse, farkında olmadan yiyip içerse bu durum orucunu ________ kılmaz.", opts:["geçersiz","bozulmuş","yarım"], ans:0},
+  {s:'bf', q:"Hastalık ya da yolculuk sebebiyle Ramazan'da oruç tutamayan kimseler, bu oruçlarını daha sonra telafi ederler. Buna ________ denir.", opts:["kaza orucu","kefaret orucu","sünnet orucu"], ans:0},
+  {s:'bf', q:"Geçerli bir sebep olmaksızın orucunu bilerek bozan bir kimse ________ tutar.", opts:["kefaret orucu","kaza orucu","adak orucu"], ans:0},
+  {s:'bf', q:"Bir kimsenin dileğinin gerçekleşmesi durumunda tuttuğu oruç türüne ________ denir.", opts:["adak (nezir) orucu","kaza orucu","kefaret orucu"], ans:0},
+  {s:'bf', q:"Oruç, biyolojik olarak hücre yenilenmesine ve hastalıklara ________ kazanılmasına katkı sağlar.", opts:["direnç","bağışıklık sistemi kaybı","zarar"], ans:0},
+  {s:'bf', q:"Ahlak; kişinin kendine, ailesine ve çevresine fayda sağlamasına aracılık eder. Bu sayede insanlar arası ilişkiler belirli kurallarla düzenlenir ve ________ ortamı oluşur.", opts:["güven","rekabet","çatışma"], ans:0},
+  {s:'bf', q:"Doğruluk; kişinin sözlerinde, davranışlarında ve ________ dürüstlüğü gözetmesi olarak tanımlanır.", opts:["niyetlerinde","hareketlerinde","alışkanlıklarında"], ans:0},
+  {s:'bf', q:"Hz. Muhammed (sav) güvenilirliğiyle tanınmış ve ________ sıfatıyla anılmıştır.", opts:["el-Emin","el-Kerim","el-Hakim"], ans:0},
+  {s:'bf', q:"Merhamet duygusunun temelinde ________ ve vicdan vardır.", opts:["sevgi","korku","güç"], ans:0},
+  {s:'bf', q:"Allah'ın Rahman ismi, dünyadaki bütün varlıklara O'nun ________ ifade eder.", opts:["merhamet etmesini","azap etmesini","sınamasını"], ans:0},
+  {s:'bf', q:"Allah'ın Rahim ismi, O'nun ahirette sadece ________ merhamet etmesini ifade eder.", opts:["inananlara","tüm varlıklara","meleklere"], ans:0},
+  {s:'bf', q:"Müslümanlar arasında yaygın olarak kullanılan 'Selamünaleyküm' sözü, '________ seninle olsun' anlamını taşır.", opts:["Huzur, güven ve esenlik","Mutluluk ve başarı","Sağlık ve kuvvet"], ans:0},
+  {s:'bf', q:"Selamlaşma önceliklerine göre yaşça ________ olanlar, büyük olanlara selam verir.", opts:["küçük","büyük","orta yaşlı"], ans:0},
+  {s:'bf', q:"Sosyal medyada iletişim kurduğumuz insanların da gerçek birer ________ olduğunu unutmamalıyız.", opts:["vatandaş","karakter","kullanıcı"], ans:0},
+  {s:'bf', q:"Sofra adabında ilk akla gelen konu yeme içmeye ________ ile başlamaktır.", opts:["besmele","şükür duası","dua"], ans:0},
+  {s:'bf', q:"Sofra adabı gereği kişi sofraya oturmadan önce ve sofradan kalktıktan sonra mutlaka ________ yıkamalıdır.", opts:["ellerini","yüzünü","ayaklarını"], ans:0},
+  {s:'bf', q:"Vatan, belli bir topluluğun ya da milletin hâkimiyet kurduğu, sınırları belirlenmiş ve üzerinde ________ yaşadığı toprak parçasıdır.", opts:["özgürce","mecburen","zorla"], ans:0},
+  {s:'bf', q:"Dini ve diğer değerleri korumak için Allah yolunda can veren insanlar ________ olarak kabul edilmiştir.", opts:["şehit","gazi","kahraman"], ans:0},
+  {s:'bf', q:"Çanakkale Savaşı, milletimizin bağımsızlık azminin ilk büyük ________ olmuştur.", opts:["destanı","zaferi","yenilgisi"], ans:0},
+  {s:'bf', q:"Kunut; terim olarak namazda Allah'a ________ ve dua etmek anlamlarına gelir.", opts:["sığınmak","şükretmek","tevbe etmek"], ans:0},
+  {s:'bf', q:"Vitir namazının son rekatında okunan ________ duaları, zor durumlarda da Allah'a sığınmak için okunabilmektedir.", opts:["kunut","kuşluk","kıyam"], ans:0},
+  {s:'bf', q:"Kur'an-ı Kerim'de Allah'a verilen ________ ismi, dünyadaki tüm varlıklara rahmet etmesini ifade eder.", opts:["Rahman","Rahim","Kadir"], ans:0},
+  {s:'bf', q:"Bakara suresi 185. ayete göre yolcu veya hasta olan kimse tutamadığı oruçları ________ tutmalıdır.", opts:["başka günlerde","ramazanda","yaz aylarında"], ans:0},
+  {s:'bf', q:"15 Temmuz 2016 darbe girişimini önlemek için büyük kahramanlık gösteren isim ________ 'dır.", opts:["Ömer Halisdemir","Mustafa Kemal","Mehmet Çavuş"], ans:0},
+  {s:'bf', q:"İslam'da nezakatin bir gereği olarak insanın düşüncesinde, davranışında ve ilişkilerinde ________ gözetmesi öğütlenir.", opts:["dengeyi","çıkarı","gücü"], ans:0},
+  {s:'bf', q:"Teravih namazı camide cemaatle kılınabildiği gibi ________ bireysel olarak da kılınabilir.", opts:["evde","işyerinde","okulda"], ans:0},
+  {s:'bf', q:"Oruçlu kimse çevresine karşı daha nazik, saygılı ve anlayışlı olmalı; ________ başkalarını incitmekten kaçınmalıdır.", opts:["öfkesine kapılarak","düşünerek","yorularak"], ans:0},
+  {s:'bf', q:"Millet, aynı topraklarda bir araya gelmiş, ortak bir dile, dine, tarihe, ülküye, ________ sahip olan insan topluluğudur.", opts:["gelenek ve göreneklere","servete","siyasi görüşe"], ans:0},
+  {s:'bf', q:"Sünnet olan bir orucun kazası ________ dir.", opts:["vacip","farz","sünnet"], ans:0},
+
+  // ===== SECTION 3: DOĞRU / YANLIŞ (86-100) =====
+  {s:'tf', q:"Ramazan, hicri takvimin sekizinci ayıdır.", ans:false},
+  {s:'tf', q:"Kadir gecesi bin aydan daha hayırlıdır.", ans:true},
+  {s:'tf', q:"Teravih namazı öğle namazından sonra kılınır.", ans:false},
+  {s:'tf', q:"Oruçlu kimse farkında olmadan yiyip içerse orucu bozulur.", ans:false},
+  {s:'tf', q:"Fidye, iyileşme ihtimali olmayan hastalar tarafından ödenir.", ans:true},
+  {s:'tf', q:"Sünnet oruçların kazası vaciptir.", ans:true},
+  {s:'tf', q:"Hz. Muhammed (sav) şaka sırasında dahi yalan söylemiştir.", ans:false},
+  {s:'tf', q:"Allah'ın Rahman ismi dünyadaki tüm varlıklara merhamet etmesini ifade eder.", ans:true},
+  {s:'tf', q:"Selamlaşmada yaşça büyük olan küçüğe önce selam verir.", ans:false},
+  {s:'tf', q:"Sosyal medyada kimlik ve iletişim bilgilerini gizli tutmak gerekir.", ans:true},
+  {s:'tf', q:"Kunut duaları yalnızca Ramazan ayında okunabilir.", ans:false},
+  {s:'tf', q:"Vatanın bağımsız olması, insanların dillerini özgürce konuşabilmesine olanak sağlar.", ans:true},
+  {s:'tf', q:"Adap sözcüğü, 'edep' kelimesinin tekilidir.", ans:false},
+  {s:'tf', q:"İftar duasında Allah'a şükredilir ve Allah'a olan teslimiyet dile getirilir.", ans:true},
+  {s:'tf', q:"Kıbrıs Barış Harekâtı 1974 yılında gerçekleşmiştir.", ans:true},
+];
+
+// ===================== STATE =====================
+let current = 0;
+let answers = new Array(questions.length).fill(null); // null=unanswered
+let skipped = [];
+let timerSec = 0;
+let timerInterval = null;
+let examFinished = false;
+
+const BADGE = {mc:'📝 Çoktan Seçmeli', bf:'✏️ Boşluk Doldurma', tf:'✅ Doğru / Yanlış'};
+const BADGE_CLASS = {mc:'badge-mc', bf:'badge-bf', tf:'badge-tf'};
+const LETTERS = ['A','B','C','D'];
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timerSec++;
+    const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+    const s = String(timerSec%60).padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = m+':'+s;
+  }, 1000);
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const answered = answers[current];
+  const card = document.getElementById('qCard');
+  
+  let inner = `
+    <div class="q-badge ${BADGE_CLASS[q.s]}">${BADGE[q.s]}</div>
+    <div class="q-number">Soru ${current+1} / ${questions.length}</div>
+    <div class="q-text">${q.q}</div>
+  `;
+
+  if (q.s === 'mc' || q.s === 'bf') {
+    inner += `<div class="options">`;
+    q.opts.forEach((opt, i) => {
+      let cls = '';
+      const isDisabled = answered !== null;
+      if (answered !== null) {
+        if (i === q.ans) cls = 'correct';
+        else if (answered === i && i !== q.ans) cls = 'wrong';
+      } else if (answered === i) {
+        cls = 'selected';
+      }
+      const disabled = isDisabled ? 'disabled' : '';
+      inner += `<button class="opt-btn ${cls}" ${disabled} onclick="selectAnswer(${i})">
+        <div class="opt-letter">${LETTERS[i]}</div>
+        <span>${opt}</span>
+      </button>`;
+    });
+    inner += `</div>`;
+  } else {
+    // TF
+    let dCls = '', yCls = '';
+    if (answered !== null) {
+      const correctAns = q.ans;
+      if (answered === true && correctAns === true)  dCls = 'correct';
+      if (answered === true && correctAns === false)  dCls = 'wrong';
+      if (answered === false && correctAns === false) yCls = 'correct';
+      if (answered === false && correctAns === true)  yCls = 'wrong';
+    }
+    const dis = answered !== null ? 'disabled' : '';
+    inner += `<div class="tf-group">
+      <button class="tf-btn d-btn ${dCls}" ${dis} onclick="selectTF(true)">D — DOĞRU</button>
+      <button class="tf-btn y-btn ${yCls}" ${dis} onclick="selectTF(false)">Y — YANLIŞ</button>
+    </div>`;
+  }
+
+  // Feedback
+  if (answered !== null) {
+    const correct = (q.s === 'tf') ? (answered === q.ans) : (answered === q.ans);
+    inner += `<div class="feedback ${correct?'correct':'wrong'}">${correct ? '✅ Doğru!' : '❌ Yanlış!'}</div>`;
+  }
+
+  card.innerHTML = inner;
+
+  // Update progress
+  const pct = ((current+1)/questions.length*100).toFixed(1);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `Soru ${current+1} / ${questions.length}`;
+
+  // Score
+  const score = answers.filter((a,i) => a !== null && isCorrect(i)).length;
+  document.getElementById('scoreText').textContent = `Puan: ${score}`;
+
+  // Nav buttons
+  document.getElementById('btnPrev').style.display = current > 0 ? 'block' : 'none';
+  
+  // Show finish if all answered or last question
+  const allDone = answers.every(a => a !== null);
+  const isLastUnanswered = answers.filter(a=>a===null).length === 1 && answered === null;
+  
+  if (allDone) {
+    document.getElementById('btnNext').style.display = 'none';
+    document.getElementById('btnSkip').style.display = 'none';
+    document.getElementById('btnFinish').style.display = 'block';
+  } else {
+    document.getElementById('btnNext').style.display = answered !== null ? 'block' : 'none';
+    document.getElementById('btnSkip').style.display = answered === null ? 'block' : 'none';
+    document.getElementById('btnFinish').style.display = 'none';
+  }
+
+  // Skipped panel
+  updateSkippedPanel();
+}
+
+function isCorrect(i) {
+  const q = questions[i];
+  return answers[i] === q.ans;
+}
+
+function selectAnswer(i) {
+  if (answers[current] !== null) return;
+  answers[current] = i;
+  // Remove from skipped
+  skipped = skipped.filter(x => x !== current);
+  renderQuestion();
+}
+
+function selectTF(val) {
+  if (answers[current] !== null) return;
+  answers[current] = val;
+  skipped = skipped.filter(x => x !== current);
+  renderQuestion();
+}
+
+function goNext() {
+  // Find next unanswered or move forward
+  if (current < questions.length - 1) {
+    current++;
+    // If this was skipped, go to it; else find next unanswered
+    renderQuestion();
+  }
+}
+
+function goQuestion(dir) {
+  const newIdx = current + dir;
+  if (newIdx >= 0 && newIdx < questions.length) {
+    current = newIdx;
+    renderQuestion();
+  }
+}
+
+function skipQuestion() {
+  if (!skipped.includes(current)) skipped.push(current);
+  // Find next unanswered
+  let found = false;
+  for (let i = current+1; i < questions.length; i++) {
+    if (answers[i] === null && !skipped.includes(i) || answers[i] === null) {
+      if (answers[i] === null) { current = i; found = true; break; }
+    }
+  }
+  if (!found) {
+    for (let i = 0; i < current; i++) {
+      if (answers[i] === null) { current = i; found = true; break; }
+    }
+  }
+  if (!found) {
+    // All either answered or skipped
+    current = skipped[0] || 0;
+  }
+  renderQuestion();
+}
+
+function updateSkippedPanel() {
+  const panel = document.getElementById('skippedPanel');
+  const nums = document.getElementById('skipNums');
+  if (skipped.length === 0) { panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+  nums.innerHTML = skipped.map(i => 
+    `<button class="skip-num-btn" onclick="jumpTo(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function jumpTo(i) {
+  current = i;
+  renderQuestion();
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+  examFinished = true;
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('progressWrap') && (document.getElementById('progressWrap').style.display='none');
+
+  const total = questions.length;
+  const correct = answers.filter((a,i) => a !== null && isCorrect(i)).length;
+  const wrong = answers.filter((a,i) => a !== null && !isCorrect(i)).length;
+  const blank = answers.filter(a => a === null).length;
+
+  // Section scores
+  const mc_correct = answers.slice(0,50).filter((a,i)=>a!==null && isCorrect(i)).length;
+  const bf_correct = answers.slice(50,85).filter((a,i)=>a!==null && isCorrect(i+50)).length;
+  const tf_correct = answers.slice(85,100).filter((a,i)=>a!==null && isCorrect(i+85)).length;
+
+  document.getElementById('resultScore').textContent = `${correct} / ${total}`;
+  document.getElementById('rbCorrect').textContent = correct;
+  document.getElementById('rbWrong').textContent = wrong;
+  document.getElementById('rbSkip').textContent = blank;
+
+  document.getElementById('sp1').textContent = `${mc_correct}/50`;
+  document.getElementById('sp2').textContent = `${bf_correct}/35`;
+  document.getElementById('sp3').textContent = `${tf_correct}/15`;
+
+  document.getElementById('sb1').style.width = (mc_correct/50*100)+'%';
+  document.getElementById('sb2').style.width = (bf_correct/35*100)+'%';
+  document.getElementById('sb3').style.width = (tf_correct/15*100)+'%';
+
+  const pct = correct/total*100;
+  let emoji = '😢', sub = 'Daha çok çalışman gerekiyor.';
+  if (pct >= 90) { emoji='🌟'; sub='Mükemmel! Harika bir sonuç!'; }
+  else if (pct >= 70) { emoji='😊'; sub='Güzel bir sonuç! Devam et!'; }
+  else if (pct >= 50) { emoji='🙂'; sub='Orta düzey. Biraz daha çalışabilirsin.'; }
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultSub').textContent = sub;
+
+  // Answer key grid for MC
+  const grid = document.getElementById('answerKeyGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 50; i++) {
+    const a = answers[i];
+    let cls = 'ak-skip', label = `${i+1}. —`;
+    if (a !== null) {
+      const correct_q = isCorrect(i);
+      cls = correct_q ? 'ak-correct' : 'ak-wrong';
+      label = `${i+1}. ${LETTERS[a]}`;
+    }
+    const div = document.createElement('div');
+    div.className = `ak-item ${cls}`;
+    div.textContent = label;
+    grid.appendChild(div);
+  }
+
+  document.getElementById('resultScreen').style.display = 'block';
+}
+
+function restartExam() {
+  answers = new Array(questions.length).fill(null);
+  skipped = [];
+  current = 0;
+  timerSec = 0;
+  examFinished = false;
+  document.getElementById('timerDisplay').textContent = '00:00';
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'block';
+  clearInterval(timerInterval);
+  startTimer();
+  renderQuestion();
+}
+
+// ===================== INIT =====================
+renderQuestion();
+startTimer();
+</script>
+</body>
+</html>
